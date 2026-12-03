@@ -1,4 +1,4 @@
-# NOTES — Thursday 3 December 2026: 47 stories
+# NOTES — Thursday 3 December 2026: 55 stories
 
 Every story below happened on **Thursday 3 December 2026** or was first
 reported that day (any time zone), checked against the front pages of
@@ -6,7 +6,11 @@ Reuters, AP, BBC and Al Jazeera on the morning of 3 December 2026 (UTC).
 Research closed at about 01:30 UTC; a second pass over the same front
 pages, closing about 02:00 UTC, added six more stories (one per
 section, marked "second pass" below) to bring the page to 47 stories
-from 24 regions. Tolls are as reported at press time.
+from 24 regions. A third pass (marked "third pass" below), re-checking
+the wires' dated 3 December output, added eight more small stories to
+reach the prize-field density of the finished editions: **55 stories
+from 27 regions, 16 of them drawn as illustrated cards**. Tolls are as
+reported at press time.
 Nothing invented, nothing speculative, nothing whose event predates
 3 December 2026 is presented as this day's news.
 
@@ -194,3 +198,64 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
 7. **LaLiga — Yamal stars as Barcelona beat Atletico (second pass).**
    BBC Sport, 3 Dec 2026 ("Yamal stars as Barcelona beat Atletico to
    stay six points clear").
+
+## THIRD PASS — eight more dated stories (added to reach 55)
+
+1. **Iran — Tehran threatens regional energy hubs (story 19, CLAIM).**
+   Al Jazeera, 3 Dec 2026 00:00 UTC ("Iran war live: Tehran threatens
+   to hit regional energy hubs if attacked" — a senior Iranian military
+   official says Tehran will destroy regional energy hubs if its
+   facilities face attacks). One side's threat, unverified: CLAIM.
+2. **South Africa — Cape Town's housing crisis (story 20).**
+   Al Jazeera, 3 Dec 2026 00:02 UTC ("Priced out of paradise: Cape
+   Town's housing crisis" — rising costs and short-term rentals push
+   residents farther from jobs). REPORTED.
+3. **US — Judge dismisses the Maine transgender sports case
+   (story 29).** Al Jazeera, 3 Dec 2026 00:29 UTC ("Judge dismisses
+   Trump administration transgender sports case against Maine" — the
+   administration did not properly apply Title IX). REPORTED.
+4. **South Korea — Record 2027 budget approved (story 30).** Reuters,
+   dated 3 Dec 2026 ("South Korea approves record budget increase for
+   next year" — total spending for 2027 set at 825 trillion won,
+   passed by parliament just before Wednesday's deadline; first
+   reported by Reuters on 3 Dec). REPORTED.
+5. **Australia — Northern Star weighs the Gold Fields bid (story 36).**
+   Reuters, Thursday 3 Dec 2026 ("Northern Star says no view yet on
+   Gold Fields' revised $25.6 billion offer" — the revised offer
+   implies A$26.83 per share, a 10.8% premium to the 2 Dec close).
+   REPORTED.
+6. **Asia — Stocks rise for a sixth day (story 37).** Reuters,
+   3 Dec 2026 ("Asian market rebound battles into sixth day" — MSCI
+   Asia-Pacific ex-Japan up 0.2%, Nikkei up 0.5% in early trade).
+   REPORTED.
+7. **UK — Two arrested over Iranian intelligence (story 21).**
+   Al Jazeera latest-news page, 3 Dec 2026 01:10 UTC ("UK police
+   arrest two on suspicion of aiding Iranian intelligence"). REPORTED.
+8. **US — Lutnick to testify at a Senate hearing (story 31).**
+   Al Jazeera latest-news page, 3 Dec 2026 01:10 UTC ("White House:
+   Lutnick to testify at 'rescheduled' US Senate panel hearing").
+   REPORTED.
+
+## STATUS BASIS — as printed on the page
+
+Taxonomy (legend printed in the footer): OFFICIAL = an authority's
+own word or count; CONFIRMED = two or more outlets; REPORTED = one
+outlet or monitor; CLAIM = one side's word, unverified.
+
+Cards: 1 Kyiv CONFIRMED (BBC + Al Jazeera; tolls differ, BBC counts
+25, the page uses Al Jazeera's "at least 24" and says so) · 2
+Mauritania REPORTED (BBC only; tolls conflict) · 3 Buffett CONFIRMED
+(BBC + Al Jazeera + AP) · 4 Gaza REPORTED (Al Jazeera) · 5 Tanker
+CONFIRMED (BBC + AP) · 6 Cape Town REPORTED (BBC) · 7 Malawi REPORTED
+(BBC) · 8 Japan REPORTED (Reuters) · 9 UK cars OFFICIAL (the SMMT
+registration count itself, via Reuters) · 10 Nvidia CONFIRMED
+(AP + BBC + Al Jazeera) · 11 Ford CONFIRMED (AP + BBC) · 12 Newcastle
+REPORTED (Al Jazeera) · 13 LaLiga REPORTED (BBC Sport) · 14 Horn of
+Africa REPORTED (Al Jazeera) · 15 Syria OFFICIAL (the clearance
+published in the Federal Register, via Reuters + Al Jazeera) ·
+16 Rubio CONFIRMED (BBC + Reuters + Al Jazeera).
+
+List (17–55): CONFIRMED where two or more of the wires above carry
+the story (17, 22, 23, 24, 25, 27, 34); CLAIM for 19 (Tehran's threat)
+and 53 (Woods's own readiness claim, Al Jazeera); REPORTED for all
+others (single outlet as documented story by story above).

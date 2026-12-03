@@ -10,14 +10,19 @@ https://make.fun/bounty/news-image-20261203
 ## The poster
 
 A one-page newspaper front page for **Thursday 3 December 2026** —
-**47 stories in 6 sections, from 24 regions**, every one of them checked
-against the global wires as news of that day. A serif masthead spells the
-date out in full over a dark ticker; three lead stories carry small drawn
-scenes; a locator band maps the day's main datelines beside the day's
-key figures; a wide WORLD panel and five more panels carry the stories,
-each tagged with its region; and a DATE CHECK panel names the day's date
-traps — the stories that look like today's news but are not, starting
-with Warren Buffett, who died on Tuesday 1 December: Thursday's news is
+**55 date-checked stories in 6 sections, from 27 regions**, every one of
+them checked against the global wires as news of that day, built to the
+format of the finished editions' prize field (see
+`~/workspace/makefun/SPESIFIKASI-JUARA-NEWS-IMAGE.md`). A serif masthead
+spells the date out in full over a UTC strip of the day's real event
+times; **16 stories are drawn as illustrated cards** — a big lead with a
+data bar and a WHY IT MATTERS line, plus 15 cards — each numbered,
+carrying a status chip (OFFICIAL / CONFIRMED / REPORTED / CLAIM, legend
+in the footer) and its printed sources; a world map's pins are the card
+numbers; a numbered ALSO ON list (17–55) gives every remaining story
+with its outlet; and a DATE CHECK panel names the day's date traps —
+the stories that look like today's news but are not, starting with
+Warren Buffett, who died on Tuesday 1 December: Thursday's news is
 the tributes.
 
 - **Leads** — Russian strikes kill at least 24 across Ukraine and damage
@@ -27,15 +32,19 @@ the tributes.
   Africa; an EU boarding of a Russian shadow-fleet tanker; Lebanon hands
   an ex-Assad adviser to France; Syria cleared for US military aid; 122
   bodies found in Cape Town; thousands flee DR Congo toward Burundi;
-  Malawi's fuel crisis.
+  Malawi's fuel crisis; Tehran threatens regional energy hubs (CLAIM);
+  Cape Town's housing crisis; two arrested in Britain over Iranian
+  intelligence.
 - **POLITICS** — Rubio's spillover warning; Xi's "firm support" for Kim;
   Eisenkot close to a government; the Supreme Court split on assault
   rifles; the Epstein files bill; Mexico's electoral standoff; the Pope
   and the King condemn settler church attacks; Jeffries sets the
-  incoming House agenda.
+  incoming House agenda; a judge dismisses the Maine sports case;
+  Seoul's record 2027 budget; Lutnick to testify.
 - **ECONOMY** — the dollar at a 19-month high; Japan's services slow;
   Britain's electric-car record; Mexico's tariff bid; Ford's recall;
-  Paraguay's ex-first lady charged; Business Insider's layoffs.
+  Paraguay's ex-first lady charged; Business Insider's layoffs;
+  Northern Star weighs a $25.6bn gold bid; Asia stocks rise a sixth day.
 - **TECH** — Huang's 12-hour grilling; China's chip shift; the Gemini
   school lawsuit; OpenAI's cyber test; Anthropic's encryption flaws;
   Canada's AI-threat warning; BBC Verify sorts the storm videos.
