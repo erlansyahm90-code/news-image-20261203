@@ -3,11 +3,13 @@
 
 Fresh design for this edition ("FRONT-PAGE LEDGER"): a cream newsprint
 page with a serif masthead spelling the date out in full, a dark ticker,
-three lead stories with small drawn scenes, a by-the-numbers strip, then
-an asymmetric body -- a wide WORLD panel with two internal columns, a row
-of POLITICS / ECONOMY / TECH panels, and a row of CULTURE / SPORT beside a
-DATE CHECK panel that names the day's date traps. 41 stories in all: the
-3 leads plus 38 stories in 6 sections, from 22 regions.
+three lead stories with small drawn scenes, a locator band -- a small
+world map with the day's main datelines marked, beside the day's key
+figures -- then an asymmetric body -- a wide WORLD panel with two
+internal columns, a row of POLITICS / ECONOMY / TECH panels, and a row
+of CULTURE / SPORT beside a DATE CHECK panel that names the day's date
+traps. 47 stories in all: the 3 leads plus 44 stories in 6 sections,
+from 24 regions.
 
 Every story happened on 3 December 2026 or was first reported that day
 (any time zone); see NOTES.md for the source and date of each one. The
@@ -46,35 +48,35 @@ SUN = (233, 186, 76)         # lead scene: burst
 def font(name, size):
     return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
 
-F_SERIF_DATE = font("DejaVuSerif-Bold.ttf", 57)
+F_SERIF_DATE = font("DejaVuSerif-Bold.ttf", 52)
 F_SERIF_SUB = font("DejaVuSans.ttf", 15)
 F_KICKER = font("DejaVuSans-Bold.ttf", 13)
 F_TICKER = font("DejaVuSans-Bold.ttf", 14)
 F_LEAD_HEAD = font("DejaVuSans-Bold.ttf", 19)
 F_LEAD_DEK = font("DejaVuSans.ttf", 12)
-F_NUM = font("DejaVuSans-Bold.ttf", 27)
+F_NUM = font("DejaVuSans-Bold.ttf", 24)
 F_NUM_CAP = font("DejaVuSans.ttf", 10)
+F_MAP_LABEL = font("DejaVuSans-Bold.ttf", 9)
 F_SEC = font("DejaVuSans-Bold.ttf", 15)
 F_TAG = font("DejaVuSans-Bold.ttf", 11)
 F_LABEL = font("DejaVuSans.ttf", 11)
 F_FOOT = font("DejaVuSans.ttf", 11)
 F_FOOT_B = font("DejaVuSans-Bold.ttf", 11)
 
-LH = 13  # body text line height
+LH = 12  # body text line height
 
 # ---- the day's news --------------------------------------------------
 # Each story: (region tag, short label). The three leads lead the page;
-# the 38 section stories follow. Sources and dates: NOTES.md.
+# the 44 section stories follow. Sources and dates: NOTES.md.
 
 LEADS = [
     ("UKRAINE", "kyiv",
      "RUSSIAN STRIKES KILL AT LEAST 24 IN UKRAINE",
      "German embassy damaged in Kyiv as missiles and drones hit "
-     "cities across the country overnight"),
+     "cities across the country"),
     ("MAURITANIA", "boat",
      "BOAT DISASTER: 220+ DEAD OFF MAURITANIA",
-     "Hundreds more feared missing after a boat capsizes; officials "
-     "give conflicting tolls"),
+     "Hundreds more feared missing; officials give conflicting tolls"),
     ("WARREN BUFFETT", "chart",
      "THE WORLD MOURNS WARREN BUFFETT, 96",
      "Obama and Clinton lead the tributes; his $160bn fortune is "
@@ -98,6 +100,7 @@ WORLD = ("WORLD", (155, 34, 38), [
     ("SYRIA", "Trump clears Syria to receive US military assistance"),
     ("SOUTH AFRICA", "122 bodies found at Cape Town funeral parlour; fraud probe"),
     ("DR CONGO", "Thousands flee to Burundi as Kabila-led rebels advance"),
+    ("MALAWI", "Fuel crisis: 'I have waited a week just to get back to work'"),
 ])
 
 SECTIONS_B = [  # row of three panels
@@ -109,6 +112,7 @@ SECTIONS_B = [  # row of three panels
         ("US SENATE", "Epstein files bill passes, goes to Trump's desk"),
         ("MEXICO", "Lawmakers camp inside electoral authority; protests called"),
         ("WEST BANK", "Pope Leo, King Charles condemn settler church attacks"),
+        ("US HOUSE", "Jeffries sets the incoming agenda: stock-trading ban, Dreamers, food stamps"),
     ]),
     ("ECONOMY", (24, 96, 64), [
         ("MARKETS", "Dollar at a 19-month high; yen watch past 160"),
@@ -117,6 +121,7 @@ SECTIONS_B = [  # row of three panels
         ("TRADE", "Mexico seeks cuts to US auto and metals tariffs"),
         ("US AUTOS", "Ford recalls 704,000 vehicles over CO leak risk"),
         ("PARAGUAY", "Ex-first lady charged with laundering $350,000"),
+        ("MEDIA", "Business Insider cuts a quarter of its staff in major layoffs"),
     ]),
     ("TECH", (96, 48, 120), [
         ("NVIDIA", "Huang's 12-hour Congress grilling ends; probe widens"),
@@ -125,6 +130,7 @@ SECTIONS_B = [  # row of three panels
         ("AI TEST", "OpenAI models beat UK watchdog's toughest cyber test"),
         ("ENCRYPTION", "Anthropic finds potential flaws in encryption tech"),
         ("CANADA", "Ottawa warns public sites may fall to AI cyber threats"),
+        ("BBC VERIFY", "Real or fake? Sorting the California storm videos"),
     ]),
 ]
 
@@ -136,6 +142,7 @@ SECTIONS_C = [  # row of two panels + DATE CHECK
         ("US AIRPORT", "Trump condemns plan to strip John Wayne's name"),
         ("LOS ANGELES", "World's largest wildlife crossing opens over freeway"),
         ("STREAMING", "Spotify Wrapped: Bad Bunny most-streamed, fifth year"),
+        ("US CAPITOL", "'The People's Tree' lights up for the season in Washington"),
     ]),
     ("SPORT", (30, 110, 140), [
         ("PREMIER LEAGUE", "Newcastle beat Manchester United 2-1"),
@@ -144,6 +151,7 @@ SECTIONS_C = [  # row of two panels + DATE CHECK
         ("GOLF", "Tiger Woods ready for comeback after injury and arrest"),
         ("CAF AWARDS", "Hakimi, Chawinga named African Players of the Year"),
         ("NHL CASE", "Driver pleads guilty in crash that killed Gaudreau brothers"),
+        ("LALIGA", "Yamal stars as Barcelona beat Atletico to stay six points clear"),
     ]),
 ]
 
@@ -220,29 +228,29 @@ def draw_story(d, x, y, w, tag, label, color):
             d.text((cx, y), text, font=fnt, fill=fill)
             cx += d.textlength(text, font=fnt)
         y += LH
-    return y + 4
+    return y + 3
 
 
 def panel_height(d, w, stories, cols=1):
     """Content height of a panel: header plus its story blocks."""
     if cols == 1:
-        total = sum(len(story_lines(d, t, l, w - 20, None)) * LH + 4
+        total = sum(len(story_lines(d, t, l, w - 20, None)) * LH + 3
                     for t, l in stories)
     else:
         col_w = (w - 30) // 2
         half = (len(stories) + 1) // 2
         total = max(
-            sum(len(story_lines(d, t, l, col_w, None)) * LH + 4
+            sum(len(story_lines(d, t, l, col_w, None)) * LH + 3
                 for t, l in group)
             for group in (stories[:half], stories[half:]))
-    return 30 + total + 4
+    return 26 + total + 2
 
 
 def draw_panel(d, x, y, w, h, title, color, stories, cols=1):
     d.rectangle([x, y, x + w, y + h], outline=RULE, width=1)
     d.rectangle([x, y, x + w, y + 4], fill=color)
-    d.text((x + 10, y + 9), title, font=F_SEC, fill=color)
-    inner_y = y + 30
+    d.text((x + 10, y + 8), title, font=F_SEC, fill=color)
+    inner_y = y + 26
     if cols == 1:
         for tag, label in stories:
             inner_y = draw_story(d, x + 10, inner_y, w - 20, tag, label, color)
@@ -306,6 +314,116 @@ def scene_chart(d, x, y, w, h):
 
 SCENES = {"kyiv": scene_kyiv, "boat": scene_boat, "chart": scene_chart}
 
+# ---- locator map -------------------------------------------------------
+# Simplified world landmasses as (lon, lat) polygons -- a schematic
+# locator map, not a survey. Projection: equirectangular, lon -180..180,
+# lat +82..-58 (Antarctica cropped).
+
+LAND = [
+    # North America
+    [(-165, 68), (-150, 70), (-140, 70), (-135, 69), (-125, 71),
+     (-115, 72), (-105, 73), (-95, 79), (-90, 79), (-85, 75), (-82, 72),
+     (-85, 69), (-90, 68), (-92, 66), (-88, 63), (-85, 60), (-80, 58),
+     (-78, 54), (-70, 55), (-65, 52), (-60, 50), (-65, 47), (-68, 44),
+     (-70, 42), (-73, 40), (-74, 38), (-76, 36), (-79, 33), (-81, 30),
+     (-80, 27), (-82, 28), (-84, 30), (-87, 30), (-90, 29), (-94, 29),
+     (-97, 27), (-97, 24), (-96, 20), (-94, 18), (-92, 16), (-90, 14),
+     (-87, 13), (-85, 11), (-83, 9), (-80, 8), (-83, 10), (-87, 14),
+     (-92, 15), (-97, 17), (-102, 18), (-105, 21), (-108, 24),
+     (-112, 28), (-117, 33), (-122, 37), (-124, 42), (-124, 47),
+     (-130, 54), (-140, 60), (-152, 60), (-160, 58), (-165, 62)],
+    # Greenland
+    [(-45, 60), (-38, 62), (-30, 68), (-22, 70), (-20, 74), (-25, 78),
+     (-35, 80), (-50, 79), (-58, 75), (-55, 68), (-50, 62)],
+    # South America
+    [(-80, 9), (-75, 11), (-70, 12), (-64, 11), (-60, 9), (-55, 6),
+     (-52, 5), (-50, 1), (-44, -3), (-38, -6), (-40, -10), (-42, -15),
+     (-45, -20), (-48, -25), (-52, -30), (-56, -35), (-60, -39),
+     (-64, -42), (-66, -46), (-68, -50), (-70, -53), (-72, -50),
+     (-73, -44), (-73, -38), (-72, -32), (-70, -25), (-70, -19),
+     (-75, -15), (-79, -10), (-81, -6), (-80, -2), (-78, 2), (-79, 6)],
+    # Africa
+    [(-17, 15), (-16, 19), (-15, 24), (-13, 28), (-10, 31), (-6, 34),
+     (-2, 35), (3, 37), (10, 37), (11, 34), (15, 32), (20, 32),
+     (25, 32), (30, 31), (32, 31), (34, 28), (35, 24), (37, 22),
+     (39, 21), (41, 17), (43, 12), (48, 11), (51, 12), (49, 10),
+     (46, 6), (42, 1), (40, -4), (39, -10), (37, -16), (36, -21),
+     (34, -26), (32, -29), (28, -33), (24, -34), (20, -35), (18, -33),
+     (17, -28), (15, -22), (13, -16), (12, -11), (13, -6), (10, -1),
+     (9, 4), (6, 4), (0, 5), (-5, 5), (-10, 7), (-14, 9), (-17, 12)],
+    # Eurasia (Europe + Asia as one landmass)
+    [(-10, 36), (-9, 43), (-2, 44), (-4, 48), (0, 50), (4, 52),
+     (7, 54), (8, 57), (6, 59), (5, 61), (10, 64), (16, 68), (24, 71),
+     (35, 70), (45, 68), (55, 68), (65, 69), (75, 71), (90, 74),
+     (105, 77), (120, 73), (135, 71), (150, 70), (160, 69), (170, 67),
+     (178, 66), (178, 64), (170, 60), (162, 60), (158, 55), (155, 50),
+     (150, 45), (142, 42), (140, 38), (135, 35), (130, 32), (126, 30),
+     (122, 28), (120, 24), (118, 20), (115, 16), (110, 12), (108, 8),
+     (106, 5), (103, 2), (101, 6), (99, 10), (97, 15), (94, 17),
+     (92, 16), (90, 21), (88, 22), (86, 20), (83, 18), (80, 14),
+     (78, 8), (76, 10), (74, 14), (72, 18), (70, 21), (68, 23),
+     (66, 25), (61, 25), (57, 26), (54, 26), (52, 28), (50, 29),
+     (48, 30), (50, 27), (54, 25), (57, 24), (59, 22), (58, 20),
+     (55, 17), (52, 15), (48, 14), (45, 12), (43, 12), (42, 15),
+     (40, 20), (38, 22), (36, 24), (35, 28), (34, 29), (36, 32),
+     (36, 36), (33, 36), (30, 36), (27, 37), (23, 38), (20, 40),
+     (18, 42), (16, 44), (13, 45), (10, 44), (7, 44), (3, 43),
+     (0, 40), (-2, 37)],
+    # Britain
+    [(-5, 50), (-3, 53), (-4, 55), (-6, 57), (-4, 58), (-2, 56),
+     (-1, 54), (-1, 51)],
+    # Japan
+    [(130, 31), (133, 34), (137, 35), (140, 36), (141, 40), (142, 44),
+     (144, 44), (141, 45), (139, 39), (136, 34), (132, 33)],
+    # Indonesia (schematic island chain)
+    [(96, 5), (103, 1), (108, -1), (103, -4), (97, 2)],
+    [(109, 0), (114, -2), (119, -1), (125, -2), (131, -3), (137, -3),
+     (142, -4), (140, -7), (133, -5), (126, -4), (118, -3), (110, -2)],
+    # Australia
+    [(113, -22), (114, -28), (115, -33), (118, -35), (122, -34),
+     (126, -32), (130, -32), (133, -32), (135, -35), (137, -35),
+     (139, -37), (142, -38), (145, -38), (147, -38), (150, -37),
+     (153, -30), (153, -26), (151, -22), (148, -19), (146, -16),
+     (143, -13), (142, -11), (140, -14), (139, -17), (136, -15),
+     (135, -12), (133, -11), (130, -12), (127, -14), (124, -16),
+     (122, -18), (119, -20), (116, -21)],
+]
+
+# (lon, lat, label, label dx, label dy) -- the day's main datelines:
+# the three leads (Kyiv, the Mauritania coast, Omaha) plus Gaza,
+# Cape Town and Beijing.
+MAP_MARKS = [
+    (-96.0, 41.3, "OMAHA", -16, -13),
+    (-17.0, 16.5, "MAURITANIA", -62, -4),
+    (30.5, 50.4, "KYIV", -13, -13),
+    (34.3, 31.4, "GAZA", 7, -4),
+    (18.4, -33.9, "CAPE TOWN", -56, -12),
+    (116.4, 39.9, "BEIJING", 5, -12),
+]
+
+OCEAN = (219, 229, 236)
+LANDC = (172, 192, 164)
+
+
+def draw_map(d, x, y, w, h):
+    """A small schematic world map with the day's main datelines."""
+    d.rectangle([x, y, x + w, y + h], fill=OCEAN, outline=RULE, width=1)
+
+    def proj(lon, lat):
+        return (x + (lon + 180) / 360.0 * w,
+                y + (82 - lat) / 140.0 * h)
+
+    for poly in LAND:
+        d.polygon([proj(lon, lat) for lon, lat in poly], fill=LANDC)
+    for lon, lat, label, dx, dy in MAP_MARKS:
+        px, py = proj(lon, lat)
+        d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=RED,
+                  outline=(255, 255, 255), width=1)
+        d.text((px + dx, py + dy), label, font=F_MAP_LABEL, fill=INK)
+    cap = "WHERE TODAY HAPPENED"
+    d.text((x + w - d.textlength(cap, font=F_MAP_LABEL) - 5, y + h - 13),
+           cap, font=F_MAP_LABEL, fill=MUTED)
+
 
 def main():
     img = Image.new("RGB", (W, H), PAPER)
@@ -314,52 +432,54 @@ def main():
     IW = W - 2 * M              # inner width
 
     # ---- masthead ----
-    d.line([M, 14, W - M, 14], fill=INK, width=3)
-    d.line([M, 19, W - M, 19], fill=INK, width=1)
-    d.text((M, 26), "THE WORLD IN ONE PAGE", font=F_KICKER, fill=RED)
+    d.line([M, 10, W - M, 10], fill=INK, width=3)
+    d.line([M, 15, W - M, 15], fill=INK, width=1)
+    d.text((M, 20), "THE WORLD IN ONE PAGE", font=F_KICKER, fill=RED)
     right = "make.fun - picture of the day"
-    d.text((W - M - d.textlength(right, font=F_KICKER), 26), right,
+    d.text((W - M - d.textlength(right, font=F_KICKER), 20), right,
            font=F_KICKER, fill=MUTED)
     date = "THURSDAY 3 DECEMBER 2026"
-    d.text(((W - d.textlength(date, font=F_SERIF_DATE)) / 2, 44), date,
+    d.text(((W - d.textlength(date, font=F_SERIF_DATE)) / 2, 34), date,
            font=F_SERIF_DATE, fill=INK)
-    sub = "41 stories - 6 sections - 22 regions - every story from this one day"
-    d.text(((W - d.textlength(sub, font=F_SERIF_SUB)) / 2, 112), sub,
+    sub = "47 stories - 6 sections - 24 regions - every story from this one day"
+    d.text(((W - d.textlength(sub, font=F_SERIF_SUB)) / 2, 94), sub,
            font=F_SERIF_SUB, fill=MUTED)
-    d.line([M, 132, W - M, 132], fill=RED, width=3)
+    d.line([M, 112, W - M, 112], fill=RED, width=3)
 
     # ---- ticker ----
-    d.rectangle([M, 138, W - M, 166], fill=DARK)
-    d.text((M + 10, 145), TICKER, font=F_TICKER, fill=CREAM)
+    d.rectangle([M, 118, W - M, 144], fill=DARK)
+    d.text((M + 10, 125), TICKER, font=F_TICKER, fill=CREAM)
 
     # ---- leads ----
-    ly, lh = 168, 156
+    ly, lh = 150, 142
     lw = (IW - 20) // 3
     for i, (tag, scene, head, dek) in enumerate(LEADS):
         x = M + i * (lw + 10)
         d.rectangle([x, ly, x + lw, ly + lh], fill=CARD, outline=RULE, width=1)
-        SCENES[scene](d, x + 1, ly + 1, lw - 2, 50)
-        d.text((x + 10, ly + 57), tag, font=F_TAG, fill=RED)
-        yy = ly + 73
+        SCENES[scene](d, x + 1, ly + 1, lw - 2, 44)
+        d.text((x + 10, ly + 50), tag, font=F_TAG, fill=RED)
+        yy = ly + 65
         for ln in wrap(d, head, F_LEAD_HEAD, lw - 20)[:3]:
             d.text((x + 10, yy), ln, font=F_LEAD_HEAD, fill=INK)
-            yy += 23
+            yy += 21
         for ln in wrap(d, dek, F_LEAD_DEK, lw - 20)[:3]:
             d.text((x + 10, yy + 3), ln, font=F_LEAD_DEK, fill=MUTED)
-            yy += 15
+            yy += 14
 
-    # ---- numbers strip ----
-    ny = ly + lh + 8
-    d.line([M, ny, W - M, ny], fill=RULE, width=1)
-    cw = IW // 6
+    # ---- locator band: map + the day in numbers ----
+    ny = ly + lh + 6
+    draw_map(d, M, ny, 430, 96)
+    nx = M + 446
+    d.text((nx, ny + 2), "THE DAY IN NUMBERS", font=F_KICKER, fill=RED)
+    ncw = (IW - 446) // 3
     for i, (num, cap) in enumerate(NUMBERS):
-        x = M + i * cw
-        d.text((x + 4, ny + 6), num, font=F_NUM, fill=RED)
-        d.text((x + 4, ny + 39), cap, font=F_NUM_CAP, fill=MUTED)
-    d.line([M, ny + 52, W - M, ny + 52], fill=RULE, width=1)
+        x = nx + (i % 3) * ncw
+        ry = ny + 22 + (i // 3) * 35
+        d.text((x, ry), num, font=F_NUM, fill=RED)
+        d.text((x, ry + 27), cap, font=F_NUM_CAP, fill=MUTED)
 
     # ---- body panels (heights measured from content) ----
-    by = ny + 56
+    by = ny + 102
     pw = (IW - 20) // 3
     h_a = panel_height(d, IW, WORLD[2], cols=2)
     draw_panel(d, M, by, IW, h_a, *WORLD, cols=2)
@@ -375,15 +495,15 @@ def main():
     x = M + 2 * (pw + 10)
     d.rectangle([x, by3, x + pw, by3 + h_c], outline=RULE, width=1)
     d.rectangle([x, by3, x + pw, by3 + 4], fill=RED)
-    d.text((x + 10, by3 + 9), "DATE CHECK", font=F_SEC, fill=RED)
-    d.text((x + 10, by3 + 32), "Not today -- kept off this page:",
+    d.text((x + 10, by3 + 8), "DATE CHECK", font=F_SEC, fill=RED)
+    d.text((x + 10, by3 + 29), "Not today -- kept off this page:",
            font=F_FOOT_B, fill=INK)
-    yy = by3 + 52
+    yy = by3 + 48
     for item in DATE_CHECK:
         for ln in wrap(d, "- " + item, F_FOOT, pw - 20)[:2]:
             d.text((x + 10, yy), ln, font=F_FOOT, fill=MUTED)
             yy += LH
-        yy += 4
+        yy += 3
 
     # ---- footer: UTC timeline + credit ----
     fy = by3 + h_c + 10

@@ -1,9 +1,12 @@
-# NOTES — Thursday 3 December 2026: 41 stories
+# NOTES — Thursday 3 December 2026: 47 stories
 
 Every story below happened on **Thursday 3 December 2026** or was first
 reported that day (any time zone), checked against the front pages of
 Reuters, AP, BBC and Al Jazeera on the morning of 3 December 2026 (UTC).
-Research closed at about 01:30 UTC; tolls are as reported at press time.
+Research closed at about 01:30 UTC; a second pass over the same front
+pages, closing about 02:00 UTC, added six more stories (one per
+section, marked "second pass" below) to bring the page to 47 stories
+from 24 regions. Tolls are as reported at press time.
 Nothing invented, nothing speculative, nothing whose event predates
 3 December 2026 is presented as this day's news.
 
@@ -34,7 +37,7 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
    death?"); AP (Berkshire Hathaway expected to see few changes at
    first). The death itself was 1 Dec — see the trap note above.
 
-## WORLD (7)
+## WORLD (8)
 
 1. **Gaza — Winter storm floods 20,000 tents.** Al Jazeera, 3 Dec
    ("Gaza winter storm floods 20,000 tents, raises fears of meningitis
@@ -59,7 +62,10 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
    found in Cape Town").
 7. **DR Congo — Thousands flee to Burundi.** BBC ("Thousands flee to
    Burundi as Kabila-led rebels advance in DR Congo").
-## POLITICS (7)
+8. **Malawi — Fuel crisis (second pass).** BBC front page, 3 Dec 2026
+   ("Malawi fuel crisis: 'I have waited a week just to get back to
+   work'" — listed minutes before the 01:01 UTC front-page crawl).
+## POLITICS (8)
 
 1. **Ukraine talks — Rubio warns the war risks spreading.** BBC
    ("Rubio warns Ukraine war risks spreading into other countries");
@@ -88,8 +94,14 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
    Palestinian churches"); BBC ("Israeli extremists set fire to West
    Bank churches"); Al Jazeera ("King Charles speaks out against
    Israeli settler attacks on churches").
+8. **US House — Jeffries sets the incoming agenda (second pass).**
+   Reuters, 3 Dec 2026 ("Stock trade ban, 'dreamer' migrants, food
+   stamp benefits topping US House Democrats' agenda" — Hakeem
+   Jeffries, poised to become Speaker when Democrats take the chamber
+   on 3 January, laid out the agenda at a late-Wednesday press
+   conference; the story is dated 3 Dec).
 
-## ECONOMY (6)
+## ECONOMY (7)
 
 1. **Markets — Dollar at a 19-month high.** Reuters Trading Day, 2 Dec
    ("the dollar's rise to a fresh 19-month high... intervention watch
@@ -109,7 +121,10 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
    ("Paraguay prosecutors charge former first lady with laundering
    $350,000" — Leticia Ocampos, after the Ueno bank collapse); BBC;
    Al Jazeera.
-## TECH (6)
+7. **Media — Business Insider cuts a quarter of its staff (second
+   pass).** Al Jazeera, 3 Dec 2026 ("Business Insider cuts a quarter
+   of its staff in major layoffs").
+## TECH (7)
 
 1. **Nvidia — Huang's 12-hour Congress grilling ends.** AP ("Nvidia's
    Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers
@@ -130,8 +145,12 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
 6. **Canada — Warning over AI cyber threats to public websites.** BBC
    ("Canada warns some public websites may go offline after AI cyber
    threats").
+7. **BBC Verify — Real or fake storm video? (second pass).** BBC
+   Technology, 3 Dec 2026 ("What video is real and what's fake from
+   California storm?" — posted minutes before the 01:50 UTC front
+   page).
 
-## CULTURE (6)
+## CULTURE (7)
 
 1. **UNESCO — Chinese cuisine wins heritage status.** BBC ("Chinese
    cuisine gains Unesco cultural heritage status").
@@ -149,8 +168,12 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
 6. **Streaming — Spotify Wrapped 2026.** AP ("Spotify Wrapped 2026 is
    here: Bad Bunny makes history as its most-streamed artist for a
    fifth time").
+7. **US Capitol — 'The People's Tree' lights up (second pass).** BBC,
+   3 Dec 2026 ("Watch: 'The People's Tree' lights up for the season at
+   the US Capitol" — the lighting ceremony on the evening of 2 Dec
+   Washington time is 3 Dec UTC).
 
-## SPORT (6)
+## SPORT (7)
 
 1. **Premier League — Newcastle 2-1 Manchester United.** Al Jazeera
    ("Newcastle beat Manchester United 2-1 as Premier League relegation
@@ -168,3 +191,6 @@ space-weapon test (reported 1–2 Dec), El Salvador's mass gang trial
    of the Year awards").
 6. **NHL case — Driver pleads guilty in Gaudreau crash.** BBC ("US man
    pleads guilty to crash that killed NHL star and brother").
+7. **LaLiga — Yamal stars as Barcelona beat Atletico (second pass).**
+   BBC Sport, 3 Dec 2026 ("Yamal stars as Barcelona beat Atletico to
+   stay six points clear").
